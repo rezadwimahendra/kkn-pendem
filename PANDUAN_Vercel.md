@@ -1,72 +1,39 @@
-# Panduan Deployment Vercel - Website KKN Desa Pendem 2026
+# 🚀 Panduan Publish / Deploy Website KKN Pendem ke Vercel
 
-Dokumen ini berisi panduan praktis untuk mengunggah dan mendeploy website KKN Desa Pendem ke hosting Vercel.
-
----
-
-## Prasyarat
-Sebelum memulai, pastikan Anda telah memiliki:
-1. Akun **GitHub** ([daftar di github.com](https://github.com/))
-2. Akun **Vercel** yang terhubung dengan akun GitHub ([daftar di vercel.com](https://vercel.com/))
+Ada 2 Cara Mudah untuk Mempublikasikan Website Ini ke Vercel:
 
 ---
 
-## Opsi 1: Integrasi GitHub (Sangat Direkomendasikan)
-Metode ini adalah cara termudah dan mendukung **auto-deploy** (setiap kali Anda mengubah kode dan melakukan push ke GitHub, Vercel akan otomatis memperbarui website).
+## 🟢 Cara 1: Menggunakan Terminal (Paling Cepat)
 
-### Langkah 1: Buat Repositori Baru di GitHub
-1. Buka [github.com](https://github.com/) dan buat repositori baru (misal dengan nama `kkn-pendem`).
-2. Jangan centang "Initialize this repository with a README/gitignore". Biarkan kosong.
-3. Salin URL repositori Anda, misalnya: `https://github.com/username-anda/kkn-pendem.git`.
-
-### Langkah 2: Hubungkan Git Lokal ke GitHub
-Buka powershell/terminal di folder proyek (`e:\KKN\kkn-pendem`) dan jalankan perintah berikut:
-```bash
-# Tambahkan remot origin GitHub
-git remote add origin https://github.com/username-anda/kkn-pendem.git
-
-# Set nama branch utama ke main
-git branch -M main
-
-# Unggah perubahan ke GitHub
-git push -u origin main
-```
-
-### Langkah 3: Sambungkan ke Vercel
-1. Masuk ke dashboard [vercel.com](https://vercel.com/).
-2. Klik tombol **Add New...** -> **Project**.
-3. Hubungkan/pilih akun GitHub Anda pada kolom *Import Git Repository*.
-4. Klik **Import** pada repositori `kkn-pendem`.
-5. Di bagian **Configure Project**:
-   - Vercel akan secara otomatis mendeteksi framework **Vite** dan menyetel perintah build (`npm run build`) serta output directory (`dist`) secara otomatis.
-   - Anda tidak perlu mengubah setelan default apa pun.
-6. Klik tombol **Deploy**.
-7. Tunggu build selama ~1 menit. Website Anda siap diakses melalui domain gratis seperti `kkn-pendem.vercel.app`!
+1. Buka **Terminal / PowerShell** di komputer Anda (pada folder proyek `e:\KKN\kkn-pendem`).
+2. Ketik perintah berikut lalu tekan **Enter**:
+   ```bash
+   npx vercel
+   ```
+3. Tekan **Enter** pada semua pertanyaan default (Set up and deploy? `Y`, Which scope? `Default`, Link to existing project? `N`, Project name? `kkn-pendem`).
+4. Setelah selesai, website Anda langsung **LIVE** dan memiliki domain Vercel gratis (contoh: `kkn-pendem.vercel.app`).
+5. **Tambahkan Environment Variable Supabase**:
+   * Buka dashboard Vercel Anda di browser.
+   * Pilih proyek `kkn-pendem` > **Settings** > **Environment Variables**.
+   * Tambahkan:
+     - `VITE_SUPABASE_URL` = `https://loyzpcwoysyrrvzlrsvg.supabase.co`
+     - `VITE_SUPABASE_ANON_KEY` = `sb_publishable_JYDblpNeImqRaLOXtOP3Og_DiGr20yF`
+   * Klik **Save** dan lakukan Redeploy!
 
 ---
 
-## Opsi 2: Menggunakan Vercel CLI (Tanpa GitHub)
-Jika Anda ingin mendeploy langsung dari komputer Anda tanpa mengunggah ke GitHub terlebih dahulu:
+## 🌐 Cara 2: Melalui GitHub & Website Vercel (Rekomendasi Utama)
 
-### Langkah 1: Jalankan Vercel CLI
-Jalankan perintah berikut di powershell/terminal Anda pada folder proyek:
-```bash
-npx vercel
-```
+1. Upload / Push kode proyek ini ke repository GitHub Anda.
+2. Buka [https://vercel.com/new](https://vercel.com/new) dan login dengan akun GitHub.
+3. Pilih repository `kkn-pendem` lalu klik **Import**.
+4. Di bagian **Environment Variables**, masukkan 2 variabel berikut:
 
-### Langkah 2: Ikuti Konfigurasi Interaktif
-Vercel CLI akan menanyakan beberapa hal tentang akun dan konfigurasi:
-1. *Set up and deploy "e:\KKN\kkn-pendem"?* ketik `Y` lalu **Enter**.
-2. *Which scope do you want to deploy to?* pilih akun personal/tim Anda lalu **Enter**.
-3. *Link to existing project?* ketik `N` lalu **Enter**.
-4. *What's your project's name?* tekan **Enter** untuk menggunakan nama default (`kkn-pendem`).
-5. *In which directory is your code located?* tekan **Enter** (`./`).
-6. *Want to modify these settings? (Vite default settings)* ketik `N` lalu **Enter** (biarkan default).
+| Name | Value |
+|---|---|
+| `VITE_SUPABASE_URL` | `https://loyzpcwoysyrrvzlrsvg.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | `sb_publishable_JYDblpNeImqRaLOXtOP3Og_DiGr20yF` |
 
-Proses deploy akan selesai dalam hitungan detik dan tautan website Anda langsung muncul di layar terminal.
-
----
-
-> [!TIP]
-> **Optimasi Pengunjung:**
-> Jika kedepannya Anda ingin menggunakan custom domain (seperti `pendem.desa.id`), Anda dapat langsung menambahkannya lewat menu **Settings > Domains** di dashboard proyek Vercel Anda secara gratis!
+5. Klik tombol **Deploy**!
+6. Dalam 1 menit, website Anda sudah aktif secara publik dengan domain SSL HTTPS aman.
